@@ -31,7 +31,7 @@ The following is the current set of filters available to you.
 
 ## StringFilter
 
-Example:
+Allows values to be strings. By default, nil and blank strings aren't permitted, and strings are stripped of leading and trailing whitespace. Additionally, various non-strings (like numbers) are converted to strings. Example:
 
 ```ruby
 string :email, min_length: 5
@@ -48,3 +48,20 @@ Options:
 * **matches**: [nil or Regexp]. Default: nil. Input must match given regexp.
 * **in**: [nil or array]. Default: nil.  Can be an array like %w(red blue green), meaning only those values are permitted.
 
+## BooleanFilter
+
+Allows values to be booleans. Also converts strings like "1", "0", "true", and "false" to their corresponding boolean value.
+
+Example:
+
+```ruby
+boolean :is_enabled
+```
+
+Options:
+
+* **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
+
+## IntegerFilter
+
+ddd
