@@ -65,8 +65,9 @@ Options:
 Allows values to be Fixnums. Converts strings to Fixnums via .to_i if the string starts with a digit (negatives are handled). Example:
 
 ```ruby
-integer :amount
+integer :amount, max: 100
 ```
+Options:
 
 * **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
 * **min**: [nil or integer]. Default: nil. Can be an like 8, meaning 8 (inclusive) is the lowest allowed value.
@@ -74,4 +75,19 @@ integer :amount
 
 ## ModelFilter
 
-ddd
+Allows you to specify that values need to be instances of a certain class, such as a User model. These models can be ActiveRecord models, or any other Ruby object you may have. By default, the field name is camelized and constantized to get the class. So the key 'user' implies the class is User. Example:
+
+```ruby
+model :account
+model :created_by, class: User
+model :created_by, class: 'User'
+model :email_address, builder: EmailAddressBuilder
+```
+
+Options:
+
+* **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
+* **class**: [nil or class constant or string]. Default: attribute_name.to_s.camelize.constantize. You can override that by passing in a class contsant or a string that will be constantized.
+* **new_records**: [true/false]. Default: false. If false, unsaved ActiveRecord objects are not valid. Things that don't respond to new_record? are valid.  true: anything is valid
+* **builder**: [nil or class constant or string]. Default: nil. If present, and a hash is passed, then we use that to construct a model. The builder is another Mutations::Command that accepts a hash and returns an object of the appropriate class.
+
