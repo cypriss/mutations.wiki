@@ -12,5 +12,17 @@ class DoImportantStuff < Mutations::Command
   optional do
     integer :amount
   end
+
+  def execute
+    # do important work with self.inputs
+  end
 end
 ```
+
+This input hash would be valid:
+
+```ruby
+{name: "Bobby", user: User.find(params[:id]), amount: 9}
+```
+
+Note that the input hash can contain extra fields -- they're just filtered out.
