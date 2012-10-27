@@ -91,3 +91,68 @@ Options:
 * **new_records**: [true/false]. Default: false. If false, unsaved ActiveRecord objects are not valid. Things that don't respond to new_record? are valid.  true: anything is valid
 * **builder**: [nil or class constant or string]. Default: nil. If present, and a hash is passed, then we use that to construct a model. The builder is another Mutations::Command that accepts a hash and returns an object of the appropriate class.
 
+## HashFilter
+
+Allows your inputs to contain nested hashes.  Those hashes themselves can have required and optional fields. Hashes are always converted to a hash with indifferent access for you.
+
+Example:
+
+```ruby
+# Simple hash with two booleans inside. Both nested booleans are required.
+hash :email_permissions do
+  boolean :newsletter
+  boolean :daily_digests
+end
+
+hash :comment_attributes do
+  required do
+    string :title
+    string :body
+  end
+
+  optional do
+    boolean :subscribe
+  end
+end
+```
+
+Options:
+
+* **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
+
+## ArrayFilter
+
+Allows arrays to be passed. You can specify a class for each element, or you can pass a block and filter each element with a filter defined in this document. Example:
+
+```ruby
+# Must be an array. Array can contain anything.
+array :list_of_things
+
+# Array of strings:
+array :names, class: String
+
+# Array of integers:
+array :ids do
+  integer
+end
+
+# Array of hashes (attributes for comments):
+array :comments do
+  hash do
+    required do
+      string :body
+      string :title
+    end
+    
+    optional do
+       integer :id
+       boolean :_destroy
+    end
+  end
+end
+
+Options:
+
+* **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
+* **class**: [nil or constant or string]. Default: nil. Indicates that each element of the array needs to be one of these classes
+* **arrayize**: [true/false]. Default: false. true will convert non-arrays into arrays. For instance, "hi" will be converted to ["hi"] and "" will be converted to [].
