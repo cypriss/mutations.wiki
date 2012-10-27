@@ -39,7 +39,12 @@ string :email, min_length: 5
 
 Options:
 
-* nils: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
-* empty: [true/false]. Default: false. false disallows "". true allows "" and overrides other validations (because they couldn't be valid if the value is empty)
-
+* **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
+* **empty**: [true/false]. Default: false. false disallows "". true allows "" and overrides other validations (because they couldn't be valid if the value is empty)
+* **strict**: [true/false]. Default: false. If false, then symbols, numbers, and booleans are converted to a string with to_s. true means an explicit string must be passed.
+* **strip**: [true/false]. Default: true. true calls data.strip (removing leading/trailing whitespace).
+* **min_length**: [nil or number]. Default: nil. Can be a number like 5, meaning that 5 codepoints are required
+* **max_length**: [nil or number]. Default: nil. Can be a number like 10, meaning that at most 10 codepoints are permitted
+* **matches**: [nil or Regexp]. Default: nil. Input must match given regexp.
+* **in**: [nil or array]. Default: nil.  Can be an array like %w(red blue green), meaning only those values are permitted.
 
