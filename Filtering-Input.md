@@ -150,6 +150,7 @@ array :comments do
     end
   end
 end
+```
 
 Options:
 
