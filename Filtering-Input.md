@@ -50,9 +50,7 @@ Options:
 
 ## BooleanFilter
 
-Allows values to be booleans. Also converts strings like "1", "0", "true", and "false" to their corresponding boolean value.
-
-Example:
+Allows values to be booleans. Also converts strings like "1", "0", "true", and "false" to their corresponding boolean value. Example:
 
 ```ruby
 boolean :is_enabled
@@ -63,5 +61,17 @@ Options:
 * **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
 
 ## IntegerFilter
+
+Allows values to be Fixnums. Converts strings to Fixnums via .to_i if the string starts with a digit (negatives are handled). Example:
+
+```ruby
+integer :amount
+```
+
+* **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
+* **min**: [nil or integer]. Default: nil. Can be an like 8, meaning 8 (inclusive) is the lowest allowed value.
+* **max**: [nil or integer]. Default: nil. Can be an like 12, meaning 12 (inclusive) is the highest allowed value.
+
+## ModelFilter
 
 ddd
