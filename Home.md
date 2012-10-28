@@ -4,4 +4,8 @@ See [REAME.md](https://github.com/cypriss/mutations)
 
 ## Input filtering:
 
-See [this wiki page](https://github.com/cypriss/mutations/wiki/Filtering-Input)
+See [Filtering Input](https://github.com/cypriss/mutations/wiki/Filtering-Input)
+
+## Custom Error Messages:
+
+See [Custom Error Messages](https://github.com/cypriss/mutations/wiki/Custom-Error-Messages)
