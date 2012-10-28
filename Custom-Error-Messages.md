@@ -13,7 +13,7 @@ end
 
 ## Your Own Message Creator
 
-If you want to supply new default error messages (eg, do I18n), you can supply your own message generator. It's really easy. In a file such as an initializer, create something that responds to #messasge and pass it to Mutations.error_message_creator:
+If you want to supply new default error messages (eg, do I18n), you can supply your own message generator. It's really easy. In a file such as an initializer, create something that responds to #message and pass it to Mutations.error_message_creator:
 
 ```ruby
 class YourClassThatCreatesErrorMessages
