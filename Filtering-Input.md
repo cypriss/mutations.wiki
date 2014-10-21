@@ -114,6 +114,10 @@ hash :comment_attributes do
     boolean :subscribe
   end
 end
+
+has :key_value_pairs do
+  string :* # Allows any key to pass through. Useful for dynamic key / value objects
+end
 ```
 
 Options:
