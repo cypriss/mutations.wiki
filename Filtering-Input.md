@@ -115,7 +115,7 @@ hash :comment_attributes do
   end
 end
 
-has :key_value_pairs do
+hash :key_value_pairs do
   string :* # Allows any key to pass through. Useful for dynamic key / value objects
 end
 ```
