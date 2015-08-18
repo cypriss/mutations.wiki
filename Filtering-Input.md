@@ -161,3 +161,6 @@ Options:
 * **nils**: [true/false].  Default: false. true allows an explicit nil to be valid. Overrides any other options
 * **class**: [nil or constant or string]. Default: nil. Indicates that each element of the array needs to be one of these classes
 * **arrayize**: [true/false]. Default: false. true will convert non-arrays into arrays. For instance, "hi" will be converted to ["hi"] and "" will be converted to [].
+
+## Others
+`FileFilter` and others can be seen here: https://github.com/cypriss/mutations/tree/master/lib/mutations
