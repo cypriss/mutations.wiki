@@ -47,6 +47,7 @@ Options:
 * **max_length**: [nil or number]. Default: nil. Can be a number like 10, meaning that at most 10 codepoints are permitted
 * **matches**: [nil or Regexp]. Default: nil. Input must match given regexp.
 * **in**: [nil or array]. Default: nil.  Can be an array like %w(red blue green), meaning only those values are permitted.
+* **allow_control_characters**: [true/false]. Default: false. false removes unprintable characters from the string
 
 ## BooleanFilter
 
